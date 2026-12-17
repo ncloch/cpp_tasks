@@ -1,7 +1,7 @@
 #include "startthreads.h"
 int main()
 {
-    StartThreads mta;
-    mta.run();
+    StartThreads test;
+    test.start();
 
 }

@@ -7,6 +7,6 @@
 #define DLL_EXPORT __declspec(dllimport)
 #endif
 
-extern "C" DLL_EXPORT double addValue(double value);
+extern "C" DLL_EXPORT double sumVars(double value);
 
 #endif

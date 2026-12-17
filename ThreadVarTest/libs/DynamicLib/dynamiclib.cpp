@@ -3,7 +3,7 @@
 
 thread_local double m_fGlobalVar = 0;
 
-double addValue(double m_fNewValue) {
-    m_fGlobalVar += m_fNewValue;
+double sumVars(double m_fAcptdVar) {
+    m_fGlobalVar += m_fAcptdVar;
     return m_fGlobalVar;
 }

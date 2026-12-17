@@ -9,8 +9,8 @@ private:
     std::mutex mtx;
 
 public:
-    void counting(int m_nThreadNum);
-    void run();
+    void cycleAdding(int m_nThreadNum);
+    void start();
 };
 
 #endif // ifndef THREAD_RUNNER_H
