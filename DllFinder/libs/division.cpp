@@ -1,11 +1,11 @@
 #include "division.h"
 #include <QMessageBox>
-QString Division::calcResult(double a, double b)
+QString Division::calcResult(double fAvalue, double fBvalue)
 {
-    if( b == 0 ) {
+    if( fBvalue == 0 ) {
         QMessageBox::warning(nullptr, "Ошибка", "Делитель не может быть равен 0!");
         return "";
     }
 
-    return QString::number(a / b);
+    return QString::number(fAvalue / fBvalue);
 }
