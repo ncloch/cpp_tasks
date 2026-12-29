@@ -11,30 +11,30 @@ Iodata::Iodata(QObject *parent)
 
 void Iodata::catalogScan(const QString &exePath)
 {
-    pluginsList.clear();
-    fileNameList.clear();
+    m_PluginsList.clear();
+    m_FileNameList.clear();
 
     const QDir        pluginsDir(exePath + "/plugins");
     QStringList       filterFiles;
-    filterFiles << "*.dll";
+    filterFiles << "*.dll" << "*.so";
     const QStringList allFiles = pluginsDir.entryList(filterFiles);
 
     for( const QString &currentFile : allFiles ) {
         QPluginLoader *pLoader = new QPluginLoader(pluginsDir.absoluteFilePath(currentFile), this);
 
         if( AbstractDllSet *pCurrentPlugin = qobject_cast<AbstractDllSet *>( pLoader->instance() ) ) {
-            pluginsList << pCurrentPlugin;
-            fileNameList << currentFile;
+            m_PluginsList << pCurrentPlugin;
+            m_FileNameList << currentFile;
         }
     }
 } // Поиск dll в заданной папке и провека на соотвестие интерфейсу
 
 QStringList Iodata::filesToLW() const
 {
-    return fileNameList;
+    return m_FileNameList;
 }
 
-QString Iodata::outputResult(int pluginIndex, double aValue, double bValue) const
+QString Iodata::outputResult(int pluginIndex, double fAvalue, double fBvalue) const
 {
-    return pluginsList[pluginIndex]->calcResult(aValue, bValue);
+    return m_PluginsList[pluginIndex]->calcResult(fAvalue, fBvalue);
 }

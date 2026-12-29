@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/res">
+        <file>division.png</file>
+        <file>multiplication.png</file>
+        <file>priority.png</file>
+        <file>subtraction.png</file>
+        <file alias="sum.png">res.png</file>
+    </qresource>
+</RCC>

@@ -18,8 +18,8 @@ public:
     ~Widget() override;
 
 private:
-    Ui::Widget *ui;
-    Iodata     test;
+    Ui::Widget *m_pUi;
+    Iodata     m_test;
 
 private slots:
     void onPushButtonClicked();

@@ -6,7 +6,7 @@
 class AbstractDllSet {
 public:
     virtual ~AbstractDllSet() = default;
-    virtual QString calcResult(double a, double b);
+    virtual QString calcResult(double a, double b) = 0;
 };
 
 Q_DECLARE_INTERFACE(AbstractDllSet, "test.AbstractDllSet/1.0.0")

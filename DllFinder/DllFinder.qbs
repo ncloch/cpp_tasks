@@ -5,11 +5,6 @@ Project{
 QtApplication {
     Depends { name: "Qt.widgets" }
 
-    cpp.driverFlags: [
-               "-static",
-               "-static-libgcc",
-               "-static-libstdc++"
-           ]
 
     files: [
         "abstractdllset.h",
@@ -20,6 +15,7 @@ QtApplication {
         "widget.h",
         "widget.ui"
     ]
+    consoleApplication: false
 
     install: true
     installDir: qbs.targetOS.contains("qnx") ? FileInfo.joinPaths("/tmp", name, "bin") : base
@@ -29,7 +25,7 @@ QtApplication {
         Depends { name: "Qt.core" }
 
         name: "Summarize"
-        install: true                 // <-- Включаем установку
+        install: true
         installDir: "bin/plugins"
         files: [
             "libs/summarize.cpp",
@@ -44,7 +40,7 @@ QtApplication {
 
 
         name: "Subtraction"
-        install: true                 // <-- Включаем установку
+        install: true
         installDir: "bin/plugins"
 
         files: [
@@ -60,7 +56,7 @@ QtApplication {
         Depends { name: "Qt.core" }
 
         name: "Multiplication"
-        install: true                 // <-- Включаем установку
+        install: true
         installDir: "bin/plugins"
         files: [
             "libs/multiplication.cpp",
@@ -73,9 +69,10 @@ QtApplication {
     DynamicLibrary {
 
         Depends { name: "Qt.core" }
+        Depends { name: "Qt.widgets"}
 
         name: "Division"
-        install: true                 // <-- Включаем установку
+        install: true
         installDir: "bin/plugins"
         files: [
 

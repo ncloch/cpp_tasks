@@ -10,14 +10,14 @@ public:
     explicit Iodata(QObject *parent = nullptr);
     void        catalogScan(const QString &path);
     QStringList filesToLW() const;
-    QString     outputResult(int pluginIndex, double aValue, double bValue) const;
+    QString     outputResult(int pluginIndex, double fAvalue, double fBvalue) const;
 
 signals:
     void        stringList(int value);
 
 private:
-    QVector<AbstractDllSet *> pluginsList;
-    QStringList               fileNameList;
+    QVector<AbstractDllSet *> m_PluginsList;
+    QStringList               m_FileNameList;
 
 };
 

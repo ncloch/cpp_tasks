@@ -9,39 +9,39 @@
 
 Widget::Widget(QWidget *parent)
     : QWidget(parent)
-    , ui(new Ui::Widget)
+    , m_pUi(new Ui::Widget)
 {
-    ui->setupUi(this);
-    connect(ui->pushButton, &QPushButton::clicked, this, &Widget::onPushButtonClicked);
-    test.catalogScan( QCoreApplication::applicationDirPath() );
-    ui->listWidget->addItems( test.filesToLW() );
+    m_pUi->setupUi(this);
+    connect(m_pUi->pushButton, &QPushButton::clicked, this, &Widget::onPushButtonClicked);
+    m_test.catalogScan( QCoreApplication::applicationDirPath() );
+    m_pUi->listWidget->addItems( m_test.filesToLW() );
 
 }
 Widget::~Widget()
 {
-    delete ui;
+    delete m_pUi;
 }
 
 void Widget::onPushButtonClicked()
 {
-    int    dllIndex = ui->listWidget->currentRow();
-    double aValue;
-    double bValue;
+    int    nDllIndex = m_pUi->listWidget->currentRow();
+    double fAvalue;
+    double fBvalue;
 
-    if( dllIndex == -1 ) {
+    if( nDllIndex == -1 ) {
         QMessageBox::warning(this, "Ошибка", "Dll файл не выбран");
 
         return;
     }
 
-    if( ui->lineEdit_2->text().isEmpty() || ui->lineEdit_3->text().isEmpty() ) {
+    if( m_pUi->lineEdit_2->text().isEmpty() || m_pUi->lineEdit_3->text().isEmpty() ) {
         QMessageBox::warning(this, "Ошибка", "Введите значения A и В");
 
         return;
     }else {
-        aValue = ui->lineEdit_2->text().toDouble();
-        bValue = ui->lineEdit_3->text().toDouble();
-        ui->lineEdit->setText( test.outputResult(dllIndex, aValue, bValue) );
+        fAvalue = m_pUi->lineEdit_2->text().toDouble();
+        fBvalue = m_pUi->lineEdit_3->text().toDouble();
+        m_pUi->lineEdit->setText( m_test.outputResult(nDllIndex, fAvalue, fBvalue) );
     }
 
 } // Провека на заполненность полей и выбор dll, вывод метода outputResult объекта класса в lineEdit
