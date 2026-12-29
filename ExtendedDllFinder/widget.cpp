@@ -31,11 +31,11 @@ Widget::~Widget()
 
 void Widget::onPushButtonClicked()
 {
-    int    nDllIndex = m_pWidget->listWidget->currentRow();
+    int    nPluginIndex = m_pWidget->listWidget->currentRow();
     double fAvalue;
     double fBvalue;
 
-    if( -1 == nDllIndex ) {
+    if( -1 == nPluginIndex ) {
         QMessageBox::warning(this, "Ошибка", "Dll файл не выбран");
 
         return;
@@ -48,7 +48,7 @@ void Widget::onPushButtonClicked()
     }else {
         fAvalue = m_pWidget->lineEdit_2->text().toDouble();
         fBvalue = m_pWidget->lineEdit_3->text().toDouble();
-        m_pWidget->lineEdit->setText( m_Test.outputResult(nDllIndex, fAvalue, fBvalue) );
+        m_pWidget->lineEdit->setText( m_Test.outputResult(nPluginIndex, fAvalue, fBvalue) );
     }
 
 }     // Проверка выбора плагина и введенных значений, вывод результата выбранной операции в lineEdit
