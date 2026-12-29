@@ -13,7 +13,7 @@ class Division
     Q_INTERFACES(AbstractDllSet)
 
 public:
-    QString calcResult(double a, double b) override;
+    QString calcResult(double fAvalue, double fBvalue) override;
 };
 
 #endif // DIVISION_H

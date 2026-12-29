@@ -1,6 +1,6 @@
 #include "subtraction.h"
 
-QString Subtraction::calcResult(double a, double b)
+QString Subtraction::calcResult(double fAvalue, double fBvalue)
 {
-    return QString::number(a - b);
+    return QString::number(fAvalue - fBvalue);
 }

@@ -18,7 +18,7 @@ public:
     ~Widget() override;
 
 private:
-    Ui::Widget *m_pUi;
+    Ui::Widget *m_pWidget;
     Iodata     m_test;
 
 private slots:

@@ -1,6 +1,6 @@
 #include "summarize.h"
 
-QString Summarize::calcResult(double a, double b)
+QString Summarize::calcResult(double fAvalue, double fBvalue)
 {
-    return QString::number(a + b);
+    return QString::number(fAvalue + fBvalue);
 }
